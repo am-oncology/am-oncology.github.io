@@ -115,11 +115,16 @@
       }).join('');
       document.getElementById('tool-sections').innerHTML = html;
     })
-    .catch(function () {
+    .catch(function (err) {
+      var why = location.protocol === 'file:'
+        ? 'You are opening this file directly from disk, where browsers block <code>fetch</code>. ' +
+          'Run <code>python3 -m http.server</code> in the site folder and open <code>http://localhost:8000</code>.'
+        : 'The tool manifest (<code>assets/json/tools.json</code>) is missing or is not valid JSON — ' +
+          'often a stray trailing comma after deleting an entry. ' +
+          'Running <code>node scripts/check-site.mjs</code> will point to the line.';
+      if (window.console) console.error('index: could not build tool list —', err);
       document.getElementById('tool-sections').innerHTML =
-        '<div class="state state-error">Could not load the tool list. ' +
-        'If you are opening this file directly from disk, run a local server instead — ' +
-        '<code>python3 -m http.server</code> — because <code>fetch</code> is blocked on <code>file://</code>.</div>';
+        '<div class="state state-error">Could not load the tool list. ' + why + '</div>';
     });
 })();
 </script>

@@ -1,5 +1,5 @@
 {
-  "_comment": "ADD OR REMOVE TOOLS HERE AND NOWHERE ELSE. index.html builds itself from this file; each tool page reads its own title and accent from it via nav.js. 'id' must be unique and must match the ?tool= value if the page is shared (e.g. the digest engine).",
+  "_comment": "ADD OR REMOVE TOOLS HERE AND NOWHERE ELSE. index.html builds its card grid from this file; nav.js gives each tool page its title and accent from it (matched by data-tool, or by href for shared pages such as digest.html?set=cns). A tool page can exist without an entry here: it still works, it just isn't listed on the index. This must be strict JSON - no trailing commas. Run `node scripts/check-site.mjs` before committing.",
   "sections": [
     {
       "id": "literature",
@@ -38,17 +38,6 @@
             "General",
             "PubMed"
           ]
-        },
-        {
-          "id": "trials",
-          "name": "UK trial finder",
-          "href": "trials.html",
-          "desc": "ClinicalTrials.gov search restricted to studies with a recruiting or active UK site.",
-          "accent": "#0F766E",
-          "tags": [
-            "General",
-            "Trials"
-          ]
         }
       ]
     },
@@ -57,29 +46,6 @@
       "name": "Clinical calculators",
       "blurb": "Bedside and clinic tools. All calculation happens in your browser — nothing is transmitted anywhere.",
       "tools": [
-        {
-          "id": "constraints",
-          "name": "Constraints & fractionation",
-          "href": "constraints.html",
-          "desc": "Organ-at-risk dose constraints and standard schedules for neuro and lower GI, sourced row by row.",
-          "accent": "#B45309",
-          "tags": [
-            "Neuro",
-            "Lower GI",
-            "Radiotherapy"
-          ]
-        },
-        {
-          "id": "steroids",
-          "name": "Steroid equivalence & taper",
-          "href": "steroids.html",
-          "desc": "Glucocorticoid conversion, graduated dexamethasone taper, and the PJP and glucose monitoring the dose triggers.",
-          "accent": "#7C3AED",
-          "tags": [
-            "Neuro",
-            "Supportive care"
-          ]
-        },
         {
           "id": "followup",
           "name": "Follow-up scheduler",
@@ -90,18 +56,7 @@
             "Lower GI",
             "Scheduling"
           ]
-        },
-        {
-          "id": "geriatric",
-          "name": "Geriatric assessment",
-          "href": "geriatric.html",
-          "desc": "G8, PGA, CARG chemotoxicity, Katz ADL, Lawton IADL and GO-PIMS in one place.",
-          "accent": "#B45309",
-          "tags": [
-            "General",
-            "Assessment"
-          ]
-        },
+        }
       ]
     },
     {

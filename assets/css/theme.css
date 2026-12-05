@@ -227,7 +227,7 @@ code, .mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular
 
 /* ---- 7. Controls ----------------------------------------- */
 .controls { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; }
-input[type="text"], input[type="date"], input[type="number"], select, textarea {
+input[type="text"], input[type="search"], input[type="date"], input[type="number"], select, textarea {
   font: inherit; font-size: var(--fs-sm);
   color: var(--ink); background: var(--card);
   border: 1px solid var(--rule); border-radius: var(--radius);
@@ -241,9 +241,12 @@ input[type="text"], input[type="date"], input[type="number"], select, textarea {
    exactly 38px — which is also the button min-height, so controls and buttons in
    a .controls row now line up too. textarea is excluded: it keeps the inherited
    line-height for readable wrapped text. */
-input[type="text"], input[type="date"], input[type="number"], select {
+input[type="text"], input[type="search"], input[type="date"], input[type="number"], select {
   line-height: 1.25;
 }
+/* Safari draws search boxes with its own rounded "searchfield" look and
+   ignores border/padding unless the native appearance is switched off. */
+input[type="search"] { -webkit-appearance: none; appearance: none; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .field-label { display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-dim); margin-bottom: var(--sp-1); }
 .field-hint { font-size: var(--fs-xs); color: var(--ink-muted); margin-top: var(--sp-1); }

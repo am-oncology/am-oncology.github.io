@@ -1,0 +1,80 @@
+{
+  "_comment": "ADD OR REMOVE TOOLS HERE AND NOWHERE ELSE. index.html builds its card grid from this file; nav.js gives each tool page its title and accent from it (matched by data-tool, or by href for shared pages such as digest.html?set=cns). A tool page can exist without an entry here: it still works, it just isn't listed on the index. This must be strict JSON - no trailing commas. Run `node scripts/check-site.mjs` before committing.",
+  "sections": [
+    {
+      "id": "literature",
+      "name": "Literature & evidence",
+      "blurb": "Live PubMed and registry queries. Nothing is cached server-side; every result comes from the source at the moment you load it.",
+      "tools": [
+        {
+          "id": "digest-cns",
+          "name": "Neuro-oncology digest",
+          "href": "digest.html?set=cns",
+          "desc": "Recent literature across glioma, skull base, stereotactic radiosurgery and ocular tumours.",
+          "accent": "#0284C7",
+          "tags": [
+            "Neuro",
+            "PubMed"
+          ]
+        },
+        {
+          "id": "digest-crc",
+          "name": "Lower GI digest",
+          "href": "digest.html?set=crc",
+          "desc": "Recent literature across rectal, colon, anal and appendiceal cancer, plus contact X-ray brachytherapy.",
+          "accent": "#7C3AED",
+          "tags": [
+            "Lower GI",
+            "PubMed"
+          ]
+        },
+        {
+          "id": "journals",
+          "name": "Journal browser",
+          "href": "journals.html",
+          "desc": "Table of contents across the radiation and clinical oncology journals, filtered to what you follow.",
+          "accent": "#1A7F4B",
+          "tags": [
+            "General",
+            "PubMed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical",
+      "name": "Clinical calculators",
+      "blurb": "Bedside and clinic tools. All calculation happens in your browser — nothing is transmitted anywhere.",
+      "tools": [
+        {
+          "id": "followup",
+          "name": "Follow-up scheduler",
+          "href": "followup.html",
+          "desc": "Builds a surveillance schedule from an index date, skips bank holidays, exports to calendar or clipboard.",
+          "accent": "#1D4ED8",
+          "tags": [
+            "Lower GI",
+            "Scheduling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "name": "Working life",
+      "blurb": "Not clinical. Useful anyway.",
+      "tools": [
+        {
+          "id": "salary",
+          "name": "NHS pay calculator",
+          "href": "salary.html",
+          "desc": "Take-home pay for the 2026/27 medical and dental pay scales, with pension tiers and student loan plans.",
+          "accent": "#005EB8",
+          "tags": [
+            "Admin"
+          ]
+        }
+      ]
+    }
+  ]
+}

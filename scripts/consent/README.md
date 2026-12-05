@@ -8,7 +8,7 @@ assets/js/consent.js                  page logic
 assets/js/consent-core.js             paste parsing, NHS number check, tick defaults, PDF filling
 assets/json/consent-ticks.json        default tick rules (edit here, not in code)
 assets/json/consent-presets.json      quick sets (e.g. rectal neoadjuvant): edit here
-assets/json/tools.json                now includes the "consent" entry
+assets/json/tools.json                add a "consent" entry here to list it on the index (currently unlisted)
 assets/vendor/pdf-lib.min.js          bundled so NHS networks that block CDNs still work
 assets/vendor/jszip.min.js            (licences in assets/vendor/LICENSES.txt)
 .github/workflows/consent-forms.yml   weekly update, Mondays 04:17 UTC

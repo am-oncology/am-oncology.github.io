@@ -7,6 +7,10 @@
    It injects the sticky header (back link + title + theme toggle),
    restores the saved theme, and sets --accent from tools.json.
    The tool page itself never hard-codes its own name or colour.
+
+   The manifest entry is found by data-tool if given, otherwise by
+   matching the page's own filename + query string against each
+   entry's href (so digest.html?set=crc finds "digest-crc").
    ============================================================ */
 (function () {
   'use strict';
@@ -86,8 +90,11 @@
 
     var name = tool ? tool.name : (document.title.split('|')[0].trim() || 'Tool');
     document.getElementById('nav-tool-name').textContent = name;
-    if (tool && tool.accent) {
-      document.documentElement.style.setProperty('--accent', tool.accent);
+    /* Don't overwrite an accent the page has already set for itself
+       (digest.html recolours per tab, and may get there first). */
+    var rootStyle = document.documentElement.style;
+    if (tool && tool.accent && !rootStyle.getPropertyValue('--accent')) {
+      rootStyle.setProperty('--accent', tool.accent);
     }
 
     document.getElementById('theme-light').addEventListener('click', function () { setTheme('light'); });
@@ -152,19 +159,37 @@
     });
   }
 
+  /* The current page as a manifest-style href, e.g. "digest.html?set=cns".
+     Used to find the manifest entry when the page has no data-tool — which is
+     how one shared page (digest.html) can be several tools. */
+  function currentHref() {
+    var file = location.pathname.split('/').pop() || 'index.html';
+    return file + location.search;
+  }
+
   function start() {
     enhanceDetails();
-    if (!toolId) { build(null); return; }
     fetch(CONFIG_PATH)
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        var found = null;
-        data.sections.forEach(function (s) {
-          s.tools.forEach(function (t) { if (t.id === toolId) found = t; });
-        });
-        build(found);
+      .then(function (r) {
+        if (!r.ok) throw new Error('tools.json: HTTP ' + r.status);
+        return r.json();
       })
-      .catch(function () { build(null); });   // offline / file:// — degrade quietly
+      .then(function (data) {
+        var byId = null, byHref = null, here = currentHref();
+        data.sections.forEach(function (s) {
+          s.tools.forEach(function (t) {
+            if (toolId && t.id === toolId) byId = t;
+            if (t.href === here) byHref = t;
+          });
+        });
+        build(byId || byHref);
+      })
+      .catch(function (err) {
+        /* Offline, file://, or a broken tools.json. The page still works;
+           it just falls back to its <title> and the default accent. */
+        if (window.console) console.warn('nav.js: could not read the tool manifest —', err);
+        build(null);
+      });
   }
 
   if (document.readyState === 'loading') {
